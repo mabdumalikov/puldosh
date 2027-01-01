@@ -1,0 +1,16 @@
+# Settings for running your own copy. The live bot is deployed separately.
+name = "my-puldosh"
+main = "bot/worker.js"
+compatibility_date = "2026-12-30"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "my-puldosh"
+database_id = "YOUR_DATABASE_ID"
+
+# UTC. In Tashkent: 23:58 limit results, 23:59 reports, then the rest of the queue.
+[triggers]
+crons = ["58 18 * * *", "59 18 * * *", "0-30 19 * * *"]
